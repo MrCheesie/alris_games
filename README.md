@@ -116,7 +116,9 @@ Thanks to [Astro](https://astro.build) for providing such an awesome framework f
 
 Thanks to [RageLayer](https://github.com/ParthJadhav/RageLayer) for providing the scoreboard destroying thing.
 
-Thanks to [TlDraw](https://tldraw.dev/) for the tldraw SDK, which is used for the whiteboard
+Thanks to [TlDraw](https://tldraw.dev/) for the tldraw SDK, which is used for the whiteboard.
+
+Thanks to [Franklindot04](https://github.com/Franklindot04/spin-the-wheel) for the spin the wheel game.
 
 and more...
 

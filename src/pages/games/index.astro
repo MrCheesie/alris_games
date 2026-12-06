@@ -19,6 +19,7 @@ import dino from "../dino/details.json";
 import wb from "../whiteboard/details.json";
 import bombEater from "../bomb_eater/details.json";
 import tierList from "../tierlist/details.json";
+import spinDaWheel from "../spin-the-wheel/details.json";
 
 // The docs site is now a Starlight content collection, so its details.json no
 // longer sits in src/content/docs/. It lives outside the content folder.
@@ -148,6 +149,13 @@ const vrajCar: GameDetails = publicGameDetails("ps5-drift-racer")
                 <br>
                 <a href={`${base}/RTG/`} class="button">Free version</a>
                 <a href={`${base}/RTG/paid.html`} class="button">Premium version</a>
+            </li>
+        <br><hr><br>
+            <li id="spinDaWheel">
+                <h2>{spinDaWheel.name}</h2>
+                <p>{spinDaWheel.description}</p>
+                <br>
+                <a href={`${base}/spinDaWheel/`} class="button">Spin a wheel</a>
             </li>
         <br><hr><br>
             <li id="aiHarness">

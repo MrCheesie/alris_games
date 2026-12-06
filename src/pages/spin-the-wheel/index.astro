@@ -1,0 +1,237 @@
+---
+import "./spin-the-wheel.css";
+const base: string = import.meta.env.BASE_URL;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#020617" />
+    <meta
+      name="description"
+      content="Spin the Wheel — a customizable wheel for random picks, quizzes and everyday decisions."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎡</text></svg>"
+    />
+    <title>Spin the Wheel | Alris Games</title>
+
+    <script is:inline>
+      // Applied before first paint so the saved theme does not flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('stw-theme');
+          if (
+            ['classic', 'ocean', 'forest', 'sunset', 'violet'].indexOf(t) === -1
+          ) {
+            t = 'classic';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'classic');
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div class="app" data-app>
+      <header class="app-header">
+        <div class="app-header__inner">
+          <div class="brand">
+            <span class="brand__mark" aria-hidden="true">🎡</span>
+            <span class="brand__text" data-wheel-title>Spin the Wheel</span>
+          </div>
+
+          <div class="header-actions">
+            <label class="theme-select">
+              <span class="visually-hidden">Appearance theme</span>
+              <select data-theme-select>
+                <option value="classic">Classic</option>
+                <option value="ocean">Ocean</option>
+                <option value="forest">Forest</option>
+                <option value="sunset">Sunset</option>
+                <option value="violet">Violet</option>
+              </select>
+            </label>
+
+            <button
+              class="icon-button"
+              type="button"
+              data-open-settings
+              aria-controls="settings-panel"
+              aria-expanded="false"
+              title="Settings"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.3 4.3c.4-1.8 2.9-1.8 3.3 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.9 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.8.4 1.8 2.9 0 3.3a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-2.9 1.8-3.3 0a1.7 1.7 0 0 0-2.5-1c-1.5.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1.1-2.6c-1.8-.4-1.8-2.9 0-3.3a1.7 1.7 0 0 0 1.1-2.5c-.9-1.5.9-3.3 2.4-2.4.9.5 2.2.1 2.5-1z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="mode-bar" aria-label="Mode">
+          <div class="segmented" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              class="segmented__item is-active"
+              data-mode="standard"
+              aria-selected="true"
+            >
+              Standard
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="segmented__item"
+              data-mode="quiz"
+              aria-selected="false"
+            >
+              Quiz
+            </button>
+          </div>
+        </section>
+
+        <section class="stage">
+          <div class="wheel-column">
+            <h1 class="wheel-title" data-wheel-heading>Spin the Wheel</h1>
+            <p class="wheel-description" data-wheel-description>
+              Press Spin to pick a random option.
+            </p>
+
+            <div class="wheel-wrap">
+              <div class="wheel" data-wheel>
+                <div class="wheel__rotor" data-wheel-rotor>
+                  <svg
+                    class="wheel__svg"
+                    viewBox="0 0 440 440"
+                    data-wheel-svg
+                    aria-hidden="true"
+                  ></svg>
+                </div>
+                <div class="wheel__pointer" data-wheel-pointer aria-hidden="true"></div>
+                <div class="wheel__empty" data-wheel-empty hidden>
+                  <span class="wheel__empty-icon" aria-hidden="true">🎯</span>
+                  <p class="wheel__empty-title">No options yet</p>
+                  <p class="wheel__empty-text">Open settings to add entries</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="wheel-controls">
+              <button class="button button--primary" type="button" data-spin>
+                <span data-spin-label>Spin</span>
+              </button>
+
+              <button
+                class="button button--ghost"
+                type="button"
+                data-sound-toggle
+                aria-pressed="true"
+                title="Toggle spin sound"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 5 6 9H3v6h3l5 4z" />
+                  <path data-sound-wave d="M15.5 9a4 4 0 0 1 0 6" />
+                  <path data-sound-wave d="M18.5 6.5a8 8 0 0 1 0 11" />
+                  <path data-sound-mute d="M16 9.5l5 5" hidden />
+                  <path data-sound-mute d="M21 9.5l-5 5" hidden />
+                </svg>
+                <span class="visually-hidden">Sound</span>
+              </button>
+            </div>
+
+            <p class="spin-reason" data-spin-reason hidden></p>
+
+            <div class="result" data-result hidden>
+              <div class="result__inner">
+                <p class="result__eyebrow" data-result-eyebrow>Winner</p>
+                <p class="result__label" data-result-label></p>
+                <p class="result__question" data-result-question hidden></p>
+                <div class="result__actions">
+                  <button
+                    type="button"
+                    class="button button--soft"
+                    data-show-answer
+                    hidden
+                  >
+                    Show Answer
+                  </button>
+                  <button type="button" class="button button--ghost" data-continue>
+                    Continue
+                  </button>
+                  <button type="button" class="button button--soft" data-remove>
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-panel" id="settings-panel" data-settings-panel aria-label="Settings">
+            <div class="side-panel__header">
+              <h2>Entries</h2>
+              <button
+                class="icon-button icon-button--small"
+                type="button"
+                data-close-settings
+                title="Close settings"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <form class="add-form" data-add-form>
+              <label class="visually-hidden" for="entry-input">New entry</label>
+              <input
+                id="entry-input"
+                class="text-input"
+                type="text"
+                data-entry-input
+                placeholder="Add an option…"
+                autocomplete="off"
+                maxlength="80"
+              />
+              <button class="button button--primary button--compact" type="submit">
+                Add
+              </button>
+            </form>
+
+            <ul class="entry-list" data-entry-list></ul>
+            <p class="entry-list__empty" data-entry-list-empty>
+              Nothing here yet. Add your first option above.
+            </p>
+
+            <div class="panel-actions">
+              <button class="button button--ghost button--compact" type="button" data-remove-all>
+                Remove all
+              </button>
+              <button class="button button--ghost button--compact" type="button" data-reset-entries>
+                Reset
+              </button>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p class="site-footer__copy">&copy; 2026 Alris Dhanwani | Apache 2.0</p>
+        <a class="site-footer__link" href={`${base}/`}>Return to homepage</a>
+      </footer>
+    </div>
+
+    <script>
+      import { initSpinTheWheel } from './spin-the-wheel.ts';
+
+      initSpinTheWheel();
+    </script>
+  </body>
+</html>
