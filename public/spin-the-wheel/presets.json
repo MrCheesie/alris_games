@@ -1,0 +1,30 @@
+{
+  "Countries": ["USA", "Canada", "UK", "Germany", "France", "Japan", "Australia", "Brazil", "India", "China"],
+  "Animals": ["Dog", "Cat", "Bird", "Fish", "Rabbit", "Hamster", "Horse", "Cow", "Pig", "Sheep"],
+  "Foods": ["Pizza", "Burger", "Sushi", "Tacos", "Pasta", "Salad", "Steak", "Ramen", "Curry", "BBQ"],
+  "Colors": ["Red", "Blue", "Green", "Yellow", "Purple", "Orange", "Pink", "Black", "White", "Brown"],
+  "Movies": ["Action", "Comedy", "Drama", "Horror", "Sci-Fi", "Fantasy", "Thriller", "Romance", "Documentary", "Animation"],
+  "Grade9": [
+        "Alris",
+        "Suhan",
+        "Kadeer",
+        "Shanay",
+        "Mishka",
+        "Vraj",
+        "Rudra",
+        "Aarav",
+        "Shaurya",
+        "Dhrish",
+        "Savir",
+        "Yuvraj",
+        "Fiona",
+        "Ambara",
+        "Shefali",
+        "Aaradhana",
+        "Moksha",
+        "Advaya",
+        "Adbhut",
+        "Ajju don",
+        "Jasvi"
+    ]
+}

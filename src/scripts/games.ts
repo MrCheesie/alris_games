@@ -26,7 +26,9 @@ const gamesList: Array<string> = [
     "../dino/",
     "../whiteboard/",
     "../tierlist",
-    `${baseUrl}/ps5-drift-racer`
+    `${baseUrl}/ps5-drift-racer`,
+    `${baseUrl}/spin-the-wheel`,
+    `${baseUrl}/spin-the-wheel/paid.html`
 
 ]
 

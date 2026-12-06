@@ -1,7 +1,6 @@
 {
-    "name": "Spin the wheel",
-    "author": "Alris Dhanwani",
-    "date": "2026-12-6",
-    "description": "Game to select a random choice by spinning a wheel"
+  "name": "Spin the Wheel",
+  "author": "Alris",
+  "date": "2026-12-06",
+  "description": "Create and customize wheels for games, quizzes, decisions, and more."
 }
-
