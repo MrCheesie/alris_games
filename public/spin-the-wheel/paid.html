@@ -258,17 +258,17 @@
     spinBtn = findSpinButton();
     if (spinBtn) {
       log("found spin button: " + spinBtn.outerHTML.slice(0, 100));
-      spinBtn.addEventListener("click", async function(e) {
+      spinBtn.addEventListener("click", function(e) {
         if (spinPromise) return;
         log("spin button clicked");
         spinPromise = (async function() {
           spinStarted = true;
-          await new Promise(r => setTimeout(r, 2000));
+          await new Promise(r => setTimeout(r, 500));
           if (!spinStarted) return;
           await showPaywall();
           spinPromise = null;
         })();
-      }, true);
+      }, false);
       if (observer) { observer.disconnect(); observer = null; }
       return;
     }
