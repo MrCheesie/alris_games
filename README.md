@@ -1,5 +1,18 @@
 ![Cover image](public/assets/title_screen.gif)
 
+<!-- shields.io images -->
+
+<div style="display: flex; align-items: center; justify-content: center;">
+<a href="https://www.apache.org"><img src="https://shields.io/badge/license-Apache%202.0-blue" alt="license: apache 2.0"></a> 
+<a href="https://github.com/mrcheesie.alris_games"><img src="https://img.shields.io/github/repo-size/mrcheesie/alris_games" alt="repo size"></a> 
+<a href="https://mrcheesie.github.io/alris_games/"><img src="https://shields.io/badge/github-pages-blue" alt="github pages"></a>
+<!--
+[![license: apache 2.0](https://shields.io/badge/license-Apache%202.0-blue)](https://www.apache.org)
+[![repo size](https://img.shields.io/github/repo-size/mrcheesie/alris_games)](https://github.com/mrcheesie.alris_games)
+[![github pages](https://shields.io/badge/github-pages-blue)](https://mrcheesie.github.io/alris_games/)
+-->
+</div>
+
 # Alris Games
 
 This is the repository for alris' games, originally an initiative to provide games and tools for MGIS students.
